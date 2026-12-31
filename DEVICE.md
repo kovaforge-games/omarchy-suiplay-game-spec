@@ -95,6 +95,8 @@ SDL3 also lists `MISC1`, `LEFT_PADDLE2` and `RIGHT_PADDLE2` on this pad. The Sui
 
 - Omarchy starts its screensaver after 150 seconds without activity and locks after 300. Both can be changed by the owner.
 - A program that calls `Inhibit` on `org.freedesktop.ScreenSaver` stops both (read in Omarchy's code). SDL3 makes that call for every program with a window, unless the program turns it off.
+- Omarchy locks the screen before sleep (read in its code).
+- The D-pad and A do not work in the desktop menu yet. Quick Access opens and closes it.
 - The desktop menu takes the keyboard focus while it is open (read in its code). A full-screen game stays visible behind it.
 - Other than sound, picture and input, do not expect gaming tools. **Not installed** on the test device: Steam, gamescope, GameMode, MangoHud, Flatpak, FUSE 2.
 - Installed there: Mesa 26.3.1, SDL 3.4.22 and the SDL2 replacement on top of it, PipeWire 1.6.12, glibc 2.44, Google Chrome 159. Some of these came with tools the owner added, so declare what you need.

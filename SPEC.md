@@ -47,9 +47,9 @@ Any engine or language is fine. This spec was tested with SDL3 and with a browse
 - **C4.** It MUST cope with a pad that disappears and comes back while the game runs, possibly with another name and number:
   - Listen for pads being added and removed. Do not remember "pad 0".
   - Let go of every held button when a pad disappears, and pause.
-  - Ignore a button that is already held when a pad appears, until it is released.
+  - Ignore a button that is already held when a pad appears, until it is released. SDL3 sends no press event for it, but asking SDL3 for the state of the button does show it as held.
   - In a one-player game, treat all pads as one.
-- **C5.** It MUST show the names this device uses: **A, B, X, Y, L1, R1, L2, R2, View, Menu**. Show pad hints from the start. When the player uses something else, the hints SHOULD follow.
+- **C5.** It MUST show the names this device uses: **A, B, X, Y, L1, R1, L2, R2, View, Menu**. The pad reports itself as an Xbox pad, so an engine may show LB, RB, LT and RT by itself. Show pad hints from the start. When the player uses something else, the hints SHOULD follow.
 - **C6.** Sticks MUST have a dead zone, and triggers MUST be read as a range from 0 to 1. Good starting points for menus: a push counts from 0.35 and ends below 0.25, and a trigger counts as pressed from 0.5.
 - **C7.** It MUST stop acting on the pad and pause when its window loses focus. Quick Access opens the desktop menu on top of the game, and the pad must not play the game behind it. SDL3 ignores the pad without focus unless you turn that off. A program that reads evdev itself has to check.
 
@@ -81,10 +81,10 @@ Players learn these once, so they should be the same in every game.
 
 ## S. Session
 
-- **S1.** It MUST keep the screen awake while someone plays. Omarchy starts its screensaver after 150 seconds and locks after 300, and unlocking needs a typed password. SDL3 handles this by itself. Otherwise call `Inhibit` on the D-Bus name `org.freedesktop.ScreenSaver`, or use Wayland's idle-inhibit protocol.
-- **S2.** It SHOULD let the screen sleep again when paused for a few minutes.
+- **S1.** It MUST keep the screen awake while someone plays. Omarchy starts its screensaver after 150 seconds and locks after 300, and unlocking needs a typed password. SDL3 handles this by itself, for as long as the program runs. Otherwise call `Inhibit` on the D-Bus name `org.freedesktop.ScreenSaver`, or use Wayland's idle-inhibit protocol.
+- **S2.** It SHOULD let the screen sleep again when paused for a few minutes. In SDL3, call `SDL_EnableScreenSaver()`, and `SDL_DisableScreenSaver()` when play goes on. The device then locks, and unlocking needs the password.
 - **S3.** It MUST save without being asked, at every point the player would hate to repeat. The device can sleep or run flat at any moment.
-- **S4.** It MUST survive sleep. The next frame may come hours later: cap the time step, and reconnect to sound and network.
+- **S4.** It MUST survive sleep. The next frame may come hours later: cap the time step, and reconnect to sound and network. Linux's monotonic clock, which SDL3 uses, stands still during sleep, and the time of day does not. Omarchy locks the screen before sleep, so the game comes back without focus.
 - **S5.** Leaving MUST end every process it started. Starting it twice MUST NOT run two copies on the same save.
 - **S6.** A one-player game MUST start and play with no network. Online features MUST say what is wrong and offer another try.
 - **S7.** It MUST play through the system's default sound output and follow it when headphones are plugged in. PipeWire does this, also through its PulseAudio and ALSA interfaces.
@@ -131,10 +131,10 @@ On a real SuiPlay0X1, with nothing plugged in except the charger where it says s
 - [ ] Start it from the menu. It fills the screen, upright and sharp.
 - [ ] Play from the first menu to the end of a round using only the pad.
 - [ ] Press every button once in play and once in a menu. Nothing surprising happens, and the hints match the device.
-- [ ] Press Quick Access in the middle of play. The game pauses. Move around in the desktop menu and close it: nothing happened in the game.
-- [ ] Restart the controller service during play, holding a button: `sudo systemctl restart inputplumber`. The game pauses, no button sticks, and play goes on.
-- [ ] Play for six minutes using only the pad. No screensaver, no lock.
-- [ ] Put it to sleep during play and wake it. The game is paused or carries on, with sound and controls.
+- [ ] Press Quick Access in the middle of play. The game pauses. Press the D-pad and A, then press Quick Access again to close the menu: nothing happened in the game.
+- [ ] Restart the controller service during play, holding a button: `sudo systemctl restart inputplumber`, typed on another computer over SSH. The game pauses, no button sticks, and play goes on.
+- [ ] Turn off Omarchy's Stay Awake, then play for six minutes using only the pad. No screensaver, no lock.
+- [ ] Put it to sleep during play, wake it and unlock it. The game is paused or carries on, with sound and controls.
 - [ ] Turn Wi-Fi off and start it again.
 - [ ] Ten minutes of the heaviest play on battery, with the frame rate noted.
 - [ ] Leave from the pause menu. No process is left.
