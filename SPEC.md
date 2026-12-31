@@ -21,7 +21,7 @@ A web game can be Playable but not first class, because of rule P1. See [Web gam
 - **P2.** It SHOULD run on Wayland directly. X11 programs work through XWayland, with the differences in [DEVICE.md](DEVICE.md#screen).
 - **P3.** It MUST NOT need a processor newer than `x86-64-v3`. The device can do more, but the game then fails on many other Omarchy computers.
 - **P4.** It MUST bring or declare every library it needs. Steam, gamescope, GameMode, MangoHud, Flatpak and FUSE 2 were not installed on the test device. Older AppImages need FUSE 2.
-- **P5.** It MUST NOT need root, change system settings, or write outside the user's home folder while playing.
+- **P5.** It MUST NOT need root, change system settings, or write outside the user's home folder while playing, except temporary files in `$XDG_RUNTIME_DIR` and `/tmp`.
 
 Any engine or language is fine. This spec was tested with SDL3 and with a browser, and with no other engine yet.
 
@@ -32,7 +32,7 @@ Any engine or language is fine. This spec was tested with SDL3 and with a browse
 - **D3.** It MUST draw text and menus in real pixels, 1920x1200. On Wayland a window is 960x600 *units* and 1920x1200 *pixels*. A program that ignores this draws 960x600 and the desktop stretches it, which looks soft. In SDL3, use `SDL_WINDOW_HIGH_PIXEL_DENSITY`. A 3D scene MAY be drawn smaller and scaled up.
 - **D4.** It MUST take the size from the window and never turn the picture itself. The panel is mounted in portrait (1200x1920) and the desktop already turns it.
 - **D5.** It MUST wait for the screen's refresh. The panel is 60Hz only, with no variable refresh.
-- **D6.** Text SHOULD be at least 18 units high, and MUST NOT be below 14 (*our bar*). One unit is 0.157 mm, so 14 is 2.2 mm.
+- **D6.** The font size SHOULD be at least 18 units, and MUST NOT be below 14 (*our bar*). One unit is 0.157 mm, so 14 is 2.2 mm.
 
 ## C. Controls
 
@@ -88,12 +88,13 @@ Players learn these once, so they should be the same in every game.
 - **S5.** Leaving MUST end every process it started. Starting it twice MUST NOT run two copies on the same save.
 - **S6.** A one-player game MUST start and play with no network. Online features MUST say what is wrong and offer another try.
 - **S7.** It MUST play through the system's default sound output and follow it when headphones are plugged in. PipeWire does this, also through its PulseAudio and ALSA interfaces.
+- **S8.** It MUST save and leave within 2 seconds when its window is closed or it receives `SIGTERM`. Omarchy closes every window at shutdown and waits no longer than that (read in its code). In an SDL3 game with one window, both arrive as `SDL_EVENT_QUIT`.
 
 ## I. Installing
 
 - **I1.** It MUST have one permanent ID in reverse-domain form, such as `com.example.MyGame`. Use it for the Wayland app ID, the name of the `.desktop` file and the folders below.
 - **I2.** It MUST have a `.desktop` file with `Categories=Game;`, an icon and full paths, so it shows up in the app menu.
-- **I3.** It MUST install and update with one command and no questions. An update that fails halfway MUST leave the old version working: prepare the new one beside it, then swap.
+- **I3.** It MUST install and update with one command and no questions. An update that fails halfway MUST leave the old version working: prepare the new one beside it, then swap. For an Arch package, the package manager's password and confirmation are fine, and its own way of updating replaces the swap.
 - **I4.** An update or removal MUST NOT touch saves or settings.
 - **I5.** It MUST show its version somewhere in the game.
 
@@ -108,7 +109,7 @@ Two good ways to ship: an Arch package, or an archive with a script such as [the
 
 ## F. Performance
 
-- **F1.** With its default settings it MUST hold a steady 60 frames a second for ten minutes of its heaviest normal play, or be locked to an even 30 (*our bar*). Measure on battery as well as on the charger.
+- **F1.** With its default settings it MUST hold a steady 60 frames a second for ten minutes of its heaviest normal play, or be locked to an even 30 (*our bar*). Steady means at least 99% of frames on time and none over 100 ms. Measure on battery as well as on the charger.
 - **F2.** It SHOULD use Vulkan, or an engine that does.
 - **F3.** It MUST NOT choose its quality from the amount of graphics memory alone. The device reports 512MB, but can use about 8GB more from normal memory.
 - **F4.** It SHOULD draw less in menus and when paused. The battery is about 47Wh: at 10W that is under five hours, at 25W under two.
@@ -122,6 +123,7 @@ A good way to start, and useful as a stopgap. All rules except P1 still apply, p
 - **W3.** Use the [standard gamepad](https://w3c.github.io/gamepad/#remapping) numbers in [DEVICE.md](DEVICE.md#what-each-button-sends). LC, RC and Quick Access do not exist for a page.
 - **W4.** Read all pads from `navigator.getGamepads()` every frame. When the built-in pad was replaced in our test, it came back under another index.
 - **W5.** Do not count on the browser to stop the pad when the page has no focus. Check `document.hasFocus()`.
+- **W6.** Start the browser full screen, and ask for a [screen wake lock](https://w3c.github.io/screen-wake-lock/) while playing. Ask again when the page becomes visible, because the browser drops it when the page is hidden. Not tested on the device yet.
 
 ## Acceptance test
 
@@ -138,6 +140,7 @@ On a real SuiPlay0X1, with nothing plugged in except the charger where it says s
 - [ ] Turn Wi-Fi off and start it again.
 - [ ] Ten minutes of the heaviest play on battery, with the frame rate noted.
 - [ ] Leave from the pause menu. No process is left.
+- [ ] Start it again, play, and close its window from the desktop. It is gone within 2 seconds and the progress is saved.
 - [ ] Install a newer version. The save is still there.
 
 ## Changing this spec

@@ -10,7 +10,7 @@ The drivers and system details are in [HARDWARE.md](https://github.com/KovaForge
 | --- | --- |
 | Processor | AMD Ryzen 7 7840U, 8 cores and 16 threads |
 | Graphics | Radeon 780M, Vulkan 1.4 through Mesa's RADV driver |
-| Memory | About 14GB usable, shared with the graphics. 512MB is set aside for graphics, and it can use about 8GB more |
+| Memory | About 14GB usable, shared with the graphics. 512MB is set aside for graphics, and it can use about 8GB more (the driver reports 8.0GB) |
 | Screen | 1920x1200 in the hand, 60Hz, about 151 by 94 mm, 5-finger touch |
 | Controller | One Xbox Elite 2 pad |
 | Battery | About 47Wh. About 10W at the desktop (measured on GameOS) |
@@ -87,7 +87,7 @@ SDL3 also lists `MISC1`, `LEFT_PADDLE2` and `RIGHT_PADDLE2` on this pad. The Sui
 
 - **The pad is a copy.** A service called InputPlumber reads the built-in Xbox 360 pad, hides it, and offers an Xbox Elite 2 pad instead.
 - **It can be replaced.** When InputPlumber restarts, the Elite pad goes away, the Xbox 360 pad shows for a moment, and a new Elite pad appears. In Chrome the new one had index 1 instead of 0.
-- **The old joystick files show both.** `/dev/input/js0` is the hidden original and `js1` the Elite pad, and a player's programs can open both. The evdev file of the original is closed to them, so SDL3 finds one pad.
+- **The old joystick files show both.** `/dev/input/js0` is the hidden original and `js1` the Elite pad, and a player's programs can open both (tried on the device). The evdev file of the original is closed to them, so SDL3 finds one pad.
 - **Motion:** there is a sensor (`bmi323`), but only root can read it, and the pad reports no gyroscope or accelerometer.
 - **Vibration:** the pad says it can. Nobody has felt it yet.
 
