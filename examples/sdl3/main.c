@@ -7,6 +7,7 @@
 #include <SDL3/SDL_main.h>
 
 #define APP_ID "io.github.kovaforge_games.PadCheck"
+#define VERSION "0.1.0"
 
 static SDL_Gamepad *pads[8];
 static bool paused = false, running = true;
@@ -34,7 +35,7 @@ int main(int argc, char **argv) {
     if (!SDL_strcmp(argv[i], "--seconds")) limit = SDL_atof(argv[i + 1]);
 
   // I1: this becomes the Wayland app id, which has to match the .desktop file.
-  SDL_SetAppMetadata("Pad Check", "0.1.0", APP_ID);
+  SDL_SetAppMetadata("Pad Check", VERSION, APP_ID);
   if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
     SDL_Log("SDL_Init: %s", SDL_GetError());
     return 1;
@@ -85,6 +86,7 @@ int main(int argc, char **argv) {
       if (down[b]) SDL_RenderDebugText(r, 20, y += 14, SDL_GetGamepadStringForButton(b));
     for (int a = 0; a < SDL_GAMEPAD_AXIS_COUNT; a++)
       SDL_RenderDebugTextFormat(r, 280, 34 + a * 14, "%-13s %+.2f", SDL_GetGamepadStringForAxis(a), axis[a]);
+    SDL_RenderDebugText(r, 20, 280, "Pad Check " VERSION); // I5
     SDL_SetRenderScale(r, 1, 1);
     SDL_RenderPresent(r);
 
