@@ -109,7 +109,7 @@ Two good ways to ship: an Arch package, or an archive with a script such as [the
 
 ## F. Performance
 
-- **F1.** With its default settings it MUST hold a steady 60 frames a second for ten minutes of its heaviest normal play, or be locked to an even 30 (*our bar*). Steady means at least 99% of frames on time and none over 100 ms. Measure on battery as well as on the charger.
+- **F1.** With its default settings it MUST hold a steady 60 frames a second for ten minutes of its heaviest normal play, or be locked to an even 30 (*our bar*). Steady means at least 99% of frames on time and none over 100 ms. Count from the moment the player has control: opening the window and loading do not count. Measure on battery as well as on the charger.
 - **F2.** It SHOULD use Vulkan, or an engine that does.
 - **F3.** It MUST NOT choose its quality from the amount of graphics memory alone. The device reports 512MB, but can use about 8GB more from normal memory.
 - **F4.** It SHOULD draw less in menus and when paused. The battery is about 47Wh: at 10W that is under five hours, at 25W under two.
