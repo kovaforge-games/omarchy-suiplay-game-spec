@@ -16,7 +16,7 @@ How to build games that feel at home on a **SuiPlay0X1** running **Omarchy**: ev
 2. Open **full screen** and draw **1920x1200** at a steady 60 frames a second. Ask for high pixel density, or you get 960x600 stretched.
 3. Make **everything playable with the built-in pad**, from the first menu to leaving the game.
 4. Read the pad through a **gamepad library** such as SDL3, and expect the pad to be **replaced while you play**.
-5. Leave the **Sui button** and **Quick Access** alone. Treat **LC** and **RC** as extras.
+5. Leave the **Sui button**, **Quick Access** and **RC** alone. Treat **LC** as an extra.
 6. **Pause** when the game loses focus. **Save early**, because a handheld sleeps and runs flat.
 7. Work **offline**, install with **one command**, and never touch saves in an update.
 

@@ -65,7 +65,8 @@ Players learn these once, so they should be the same in every game.
 | **View** | Map, score, or a second menu | SHOULD |
 | **D-pad and left stick** | Move in menus | MUST, both |
 | **X, Y, L1, R1, L2, R2, right stick, stick clicks** | Up to the game | |
-| **LC, RC** | Extras | MAY use them, MUST NOT be the only way to do something. The desktop may use them later |
+| **LC** | Extra | MAY use it, MUST NOT be the only way to do something |
+| **RC** | None | MUST NOT use. The desktop shows and hides its on-screen keyboard with it |
 | **Sui button** (water drop) | None | MUST NOT use. It arrives as Guide |
 | **Quick Access** (two short lines) | None | MUST NOT use. The desktop opens its menu with it |
 | **Power, volume** | None | MUST NOT use |

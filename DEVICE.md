@@ -49,7 +49,7 @@ With the screen facing you:
 | Front right, top to bottom | **Y, X, B, A** as on an Xbox pad, right stick, then a pill in two halves: the **Sui button** (water drop, the larger left half) and **Quick Access** (two short lines, the smaller right half) |
 | Top edge, left to right | **L2** and **L1**, **LC** (small, blue), power, volume, microphone, USB-C, charge light, USB-C, air outlet, **RC** (small, blue), **R1** and **R2** |
 
-LC is right beside the power button, so RC is the safer of the two.
+LC is right beside the power button, so a missed press can hit power.
 
 ### What each button sends
 
@@ -72,10 +72,12 @@ LC is right beside the power button, so RC is the safer of the two.
 | Right stick | Axes 3 and 4 | Axes `RIGHTX`, `RIGHTY` | Axes 2, 3 |
 | Sui button | 316 `BTN_MODE` | `GUIDE` | 16 |
 | LC | 710 | `LEFT_PADDLE1` | Not visible |
-| RC | 708 | `RIGHT_PADDLE1` | Not visible |
+| RC, see below | 708 | `RIGHT_PADDLE1` | Not visible |
 | Quick Access | Not on the pad | Not on the pad | Not on the pad |
 
 Up is negative on both sticks.
+
+**RC is being given to the desktop.** The codes above were measured before that. With the Omarchy-SuiPlay package that brings the on-screen keyboard, RC shows and hides that keyboard and no longer reaches games.
 
 **X and Y trap:** Linux calls X "north" and Y "west", the reverse of where they sit. A program that reads evdev itself by those names swaps the two. SDL3 gets it right.
 
