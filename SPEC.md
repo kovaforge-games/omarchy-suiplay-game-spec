@@ -92,7 +92,7 @@ Players learn these once, so they should be the same in every game.
 
 ## I. Installing
 
-- **I1.** It MUST have one permanent ID in reverse-domain form, such as `com.example.MyGame`. Use it for the Wayland app ID, the name of the `.desktop` file and the folders below.
+- **I1.** It MUST have one permanent ID in reverse-domain form, such as `com.example.MyGame`. Use it for the Wayland app ID, the name of the `.desktop` file and the folders below. All lowercase is safest, because some toolkits change the app ID to lowercase and it then no longer matches the `.desktop` file.
 - **I2.** It MUST have a `.desktop` file with `Categories=Game;`, an icon and full paths, so it shows up in the app menu.
 - **I3.** It MUST install and update with one command and no questions. An update that fails halfway MUST leave the old version working: prepare the new one beside it, then swap. For an Arch package, the package manager's password and confirmation are fine, and its own way of updating replaces the swap.
 - **I4.** An update or removal MUST NOT touch saves or settings.
