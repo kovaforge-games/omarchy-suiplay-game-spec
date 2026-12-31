@@ -77,7 +77,7 @@ LC is right beside the power button, so a missed press can hit power.
 
 Up is negative on both sticks.
 
-**RC is being given to the desktop.** The codes above were measured before that. With the Omarchy-SuiPlay package that brings the on-screen keyboard, RC shows and hides that keyboard and no longer reaches games.
+**RC belongs to the desktop.** Since version 0.1.0-6 of the `omarchy-suiplay` package, it shows and hides the on-screen keyboard and no longer reaches games. The codes above are from before that.
 
 **X and Y trap:** Linux calls X "north" and Y "west", the reverse of where they sit. A program that reads evdev itself by those names swaps the two. SDL3 gets it right.
 
