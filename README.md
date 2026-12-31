@@ -1,4 +1,4 @@
-# SuiPlay Game Spec
+# Omarchy SuiPlay Game Spec
 
 How to build games that feel at home on a **SuiPlay0X1** running **Omarchy**: every button works, the picture fills the screen, and nobody needs a keyboard.
 
